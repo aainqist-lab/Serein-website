@@ -357,12 +357,13 @@
       font-size: 0.96rem;
     }
 
-    /* Promotional Campaign Spotlight */
+    /* Pop-Out Promotional Campaign Spotlight */
     .promo-spotlight {
-      background: linear-gradient(180deg, var(--blue-black) 0%, #1C2036 100%);
+      position: relative;
+      background: radial-gradient(circle at top center, #2F2052 0%, var(--blue-black) 68%);
       color: var(--warm-beige);
-      border-top: 1px solid rgba(221, 211, 235, 0.15);
-      border-bottom: 1px solid rgba(221, 211, 235, 0.15);
+      border-top: 1px solid rgba(243, 198, 111, 0.25);
+      border-bottom: 1px solid rgba(243, 198, 111, 0.25);
     }
 
     .promo-spotlight .eyebrow {
@@ -370,35 +371,67 @@
     }
 
     .promo-spotlight .section-header p {
-      color: rgba(245, 239, 230, 0.82);
+      color: rgba(245, 239, 230, 0.84);
     }
 
     .promo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
+      gap: 1.85rem;
+      align-items: stretch;
     }
 
     .promo-card {
-      background: linear-gradient(160deg, rgba(221, 211, 235, 0.12), rgba(255, 255, 255, 0.03));
+      position: relative;
+      background: linear-gradient(160deg, rgba(221, 211, 235, 0.13), rgba(255, 255, 255, 0.03));
       border: 1px solid rgba(221, 211, 235, 0.24);
-      border-radius: 24px;
-      padding: 2rem 1.75rem;
+      border-radius: 26px;
+      padding: 2.15rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .promo-card.featured-promo {
-      background: linear-gradient(155deg, #2A1D47 0%, #16202A 100%);
+      background: linear-gradient(155deg, #3A2566 0%, #1B182E 65%, #16202A 100%);
       border: 2px solid var(--gold-accent);
-      box-shadow: 0 18px 38px rgba(243, 198, 111, 0.16);
+      box-shadow: 0 22px 48px rgba(243, 198, 111, 0.22), 0 0 0 4px rgba(243, 198, 111, 0.1);
+      transform: scale(1.03);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 22px 48px rgba(243, 198, 111, 0.2), 0 0 0 3px rgba(243, 198, 111, 0.1);
+      }
+      50% {
+        box-shadow: 0 26px 56px rgba(243, 198, 111, 0.34), 0 0 0 6px rgba(243, 198, 111, 0.16);
+      }
     }
 
     .promo-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: var(--gold-accent);
+    }
+
+    .promo-card.featured-promo:hover {
+      transform: scale(1.03) translateY(-6px);
+    }
+
+    .most-popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 1.5rem;
+      background: linear-gradient(90deg, var(--gold-accent), var(--gold-bright));
+      color: var(--blue-black);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(243, 198, 111, 0.35);
     }
 
     .promo-badge {
@@ -409,7 +442,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
+      padding: 0.32rem 0.85rem;
       border-radius: 999px;
       margin-bottom: 1.1rem;
     }
@@ -420,50 +453,85 @@
     }
 
     .promo-card h3 {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       color: var(--warm-beige);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .promo-price-wrap {
+      margin-bottom: 0.85rem;
+    }
+
+    .old-price {
+      font-size: 0.88rem;
+      color: rgba(245, 239, 230, 0.55);
+      text-decoration: line-through;
+      margin-bottom: 0.25rem;
+      display: block;
     }
 
     .promo-price {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.55rem;
+      font-size: 2.65rem;
       font-weight: 700;
       color: var(--gold-accent);
-      margin-bottom: 0.75rem;
       line-height: 1;
-      text-shadow: 0 4px 16px rgba(243, 198, 111, 0.24);
+      text-shadow: 0 4px 18px rgba(243, 198, 111, 0.28);
     }
 
     .featured-promo .promo-price {
-      font-size: 2.85rem;
+      font-size: 3.1rem;
       color: var(--gold-bright);
+      text-shadow: 0 6px 24px rgba(255, 224, 158, 0.38);
     }
 
     .promo-price small {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.82rem;
-      font-weight: 400;
-      color: rgba(245, 239, 230, 0.75);
+      font-weight: 500;
+      color: var(--soft-lavender);
+      display: block;
+      margin-top: 0.3rem;
     }
 
     .promo-card p {
       font-size: 0.9rem;
-      color: rgba(245, 239, 230, 0.84);
+      color: rgba(245, 239, 230, 0.85);
       margin-bottom: 1.5rem;
     }
 
-    .promo-link {
-      color: var(--gold-accent);
+    .promo-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.78rem 1.25rem;
+      border-radius: 999px;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      background-color: rgba(221, 211, 235, 0.14);
+      color: var(--soft-lavender);
+      border: 1px solid rgba(221, 211, 235, 0.35);
+      transition: all 0.22s ease;
     }
 
-    .promo-link:hover {
-      color: var(--gold-bright);
-      text-decoration: underline;
+    .promo-cta-btn:hover {
+      background-color: var(--soft-lavender);
+      color: var(--blue-black);
+    }
+
+    .featured-promo .promo-cta-btn {
+      background: linear-gradient(90deg, var(--gold-accent), var(--gold-bright));
+      color: var(--blue-black);
+      border: none;
+      box-shadow: 0 8px 22px rgba(243, 198, 111, 0.28);
+    }
+
+    .featured-promo .promo-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 224, 158, 0.38);
     }
 
     /* Interactive Step Tabs + Products Showcase */
@@ -684,14 +752,15 @@
       flex-wrap: wrap;
       background: linear-gradient(135deg, var(--blue-black) 0%, var(--deep-plum) 100%);
       color: var(--warm-beige);
-      padding: 1.25rem 1.5rem;
-      border-radius: 20px;
-      border: 1px solid rgba(243, 198, 111, 0.35);
+      padding: 1.35rem 1.6rem;
+      border-radius: 22px;
+      border: 2px solid rgba(243, 198, 111, 0.55);
+      box-shadow: 0 14px 32px rgba(22, 32, 42, 0.16);
     }
 
     .price-tag {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.45rem;
+      font-size: 2.5rem;
       font-weight: 700;
       color: var(--gold-accent);
       line-height: 1.05;
@@ -832,7 +901,7 @@
       color: rgba(245, 239, 230, 0.76);
     }
 
-    /* About Us & Team (4 Senior Roles) */
+    /* About Us & Team (4 Senior Roles with Portraits) */
     .about-section {
       background-color: var(--cream-card);
       border-top: 1px solid var(--border-soft);
@@ -851,27 +920,23 @@
       border-radius: 24px;
       padding: 1.85rem 1.45rem;
       text-align: center;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .team-card:hover {
       transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(22, 32, 42, 0.07);
     }
 
-    .avatar-circle {
-      width: 64px;
-      height: 64px;
+    .team-photo {
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
-      background-color: var(--blue-black);
-      color: var(--soft-lavender);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: cover;
+      object-position: top;
       margin: 0 auto 1rem;
       border: 3px solid var(--soft-lavender);
+      box-shadow: 0 8px 18px rgba(22, 32, 42, 0.08);
     }
 
     .team-card h3 {
@@ -980,9 +1045,9 @@
     .total-summary {
       background: linear-gradient(135deg, var(--blue-black) 0%, var(--deep-plum) 100%);
       color: var(--warm-beige);
-      border: 1px solid rgba(243, 198, 111, 0.35);
+      border: 1px solid rgba(243, 198, 111, 0.45);
       border-radius: 16px;
-      padding: 0.95rem 1.2rem;
+      padding: 1rem 1.25rem;
       margin-bottom: 1.25rem;
       display: flex;
       justify-content: space-between;
@@ -993,8 +1058,8 @@
 
     .total-summary strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      color: var(--gold-accent);
+      font-size: 2rem;
+      color: var(--gold-bright);
     }
 
     /* Footer */
@@ -1036,6 +1101,14 @@
       .team-grid,
       .checklist {
         grid-template-columns: 1fr;
+      }
+
+      .promo-card.featured-promo {
+        transform: none;
+      }
+
+      .promo-card.featured-promo:hover {
+        transform: translateY(-6px);
       }
 
       nav ul {
@@ -1123,13 +1196,13 @@
     </div>
   </section>
 
-  <!-- Product Promotion Price Drop -->
+  <!-- Pop-Out Product Promotion Price Drop -->
   <section id="promotions" class="promo-spotlight">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Lower Bundle Price</span>
+        <span class="eyebrow">Limited Bundle Spotlight</span>
         <h2>Buy 3 Sets For RM100</h2>
-        <p>Normal price is RM35 per set—get 3 full sets for RM100 and save RM5.</p>
+        <p>Normal price is RM35 per set—bundle 3 sets together for RM100 and save RM5 instantly.</p>
       </div>
 
       <div class="promo-grid">
@@ -1137,36 +1210,44 @@
           <div>
             <span class="promo-badge">Single Set</span>
             <h3>1 Night Reset Set</h3>
-            <div class="promo-price">RM35 <small>/ 1 set</small></div>
+            <div class="promo-price-wrap">
+              <div class="promo-price">RM35 <small>/ 1 complete set</small></div>
+            </div>
             <p>
               1 full box including Moonlight Whipped Sugar Scrub, wooden spoon, Slumber Soothing Body Oil (50ml), Dreamscape Pillow &amp; Pajama Mist, and 4-7-8 Ritual Card.
             </p>
           </div>
-          <a href="#order" class="promo-link" data-select-qty="1">Choose 1 Set (RM35) →</a>
+          <a href="#order" class="promo-cta-btn" data-select-qty="1">Select 1 Set (RM35) →</a>
         </div>
 
         <div class="promo-card">
           <div>
             <span class="promo-badge">Two Sets</span>
             <h3>2 Night Reset Sets</h3>
-            <div class="promo-price">RM70 <small>/ 2 sets</small></div>
+            <div class="promo-price-wrap">
+              <div class="promo-price">RM70 <small>/ 2 complete sets (RM35 each)</small></div>
+            </div>
             <p>
               2 full boxes at RM35 each—great for sharing with a friend, roommate, or keeping a backup set ready.
             </p>
           </div>
-          <a href="#order" class="promo-link" data-select-qty="2">Choose 2 Sets (RM70) →</a>
+          <a href="#order" class="promo-cta-btn" data-select-qty="2">Select 2 Sets (RM70) →</a>
         </div>
 
         <div class="promo-card featured-promo">
+          <span class="most-popular-tag">Best Value • Save RM5</span>
           <div>
-            <span class="promo-badge">Promo Price • Save RM5</span>
+            <span class="promo-badge">Bundle Deal</span>
             <h3>Buy 3 Sets Promo</h3>
-            <div class="promo-price">RM100 <small>/ 3 sets (instead of RM105)</small></div>
+            <div class="promo-price-wrap">
+              <span class="old-price">Normal 3 Sets: RM105</span>
+              <div class="promo-price">RM100 <small>/ 3 complete sets (~RM33.33/set)</small></div>
+            </div>
             <p>
-              Special price drop when you take 3 sets together—only RM100 for 3 complete boxes with wooden spoons and ritual cards.
+              Our standout bundle offer—3 full Night Reset Kits with wooden spoons and 4-7-8 ritual cards for only RM100.
             </p>
           </div>
-          <a href="#order" class="promo-link" data-select-qty="3">Claim 3 Sets for RM100 →</a>
+          <a href="#order" class="promo-cta-btn" data-select-qty="3">Claim 3 Sets for RM100 →</a>
         </div>
       </div>
     </div>
@@ -1287,8 +1368,8 @@
 
         <div class="price-box">
           <div class="price-tag">
-            RM35 <span class="bundle-highlight" style="font-size: 1.35rem; font-weight: 700;">• 3 Sets RM100</span>
-            <small>Full Box + Wooden Spoon + Card</small>
+            RM35 <span class="bundle-highlight" style="font-size: 1.45rem; font-weight: 700;">• 3 Sets RM100</span>
+            <small>Full Box + Wooden Spoon + Card • Save RM5 on 3 Sets</small>
           </div>
           <a href="#order" class="btn-primary">Order Now</a>
         </div>
@@ -1381,39 +1462,39 @@
     </div>
   </section>
 
-  <!-- About Us & Meet The Team -->
+  <!-- About Us & Meet The Team  -->
   <section id="about" class="about-section">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Our Philosophy &amp; Story</span>
+        <span class="eyebrow">Core focus &amp; Story</span>
         <h2>About Us</h2>
         <p>SEREIN was created to turn hurried evenings into peaceful, restorative rituals—led by four core team members across vision, product quality, operations, and brand growth.</p>
       </div>
 
       <div class="team-grid">
         <div class="team-card">
-          <div class="avatar-circle">Q</div>
+          <img class="team-photo" src="team-ceo.jpg" alt="Ainaa Qisitna — Chief Executive Officer" />
           <h3>Ainaa Qisitna</h3>
           <span class="jawatan-badge">Chief Executive Officer (CEO)</span>
           <p>Leads overall brand direction, creative identity, and strategic vision for SEREIN.</p>
         </div>
 
         <div class="team-card">
-          <div class="avatar-circle">M</div>
+          <img class="team-photo" src="team-coo.jpg" alt="Maryam Khalisha — Chief Operating Officer" />
           <h3>Maryam Khalisha</h3>
           <span class="jawatan-badge">Chief Operating Officer (COO)</span>
           <p>Oversees box assembly, wooden spoon &amp; kit inventory, and order fulfilment.</p>
         </div>
 
         <div class="team-card">
-          <div class="avatar-circle">Z</div>
+          <img class="team-photo" src="team-rnd.jpg" alt="Siti Nurzarifah — Head of Product and R&D" />
           <h3>Siti Nurzarifah</h3>
           <span class="jawatan-badge">Head of Product &amp; R&amp;D</span>
           <p>Drives product formulation, scent balance, texture refinement, and quality checks.</p>
         </div>
 
         <div class="team-card">
-          <div class="avatar-circle">A</div>
+          <img class="team-photo" src="team-cmo.jpg" alt="Amyly Umairah — Chief Marketing Officer" />
           <h3>Amyly Umairah</h3>
           <span class="jawatan-badge">Chief Marketing Officer (CMO)</span>
           <p>Spearheads promotional campaigns, visual storytelling, and customer outreach.</p>
@@ -1422,7 +1503,7 @@
     </div>
   </section>
 
-  <!-- FAQ + Live Total Pre-Order Form -->
+  <!-- FAQ + Live Total Order Form -->
   <section id="order">
     <div class="container two-col-section">
       <div>
@@ -1453,7 +1534,7 @@
 
         <div class="faq-item">
           <button type="button" class="faq-question">
-            How do I place my pre-order?
+            How do I place my order?
             <span>+</span>
           </button>
           <div class="faq-answer">
@@ -1463,8 +1544,8 @@
       </div>
 
       <div class="order-card">
-        <h3>Pre-Order The Night Reset Kit</h3>
-        <p>Select your quantity below and send your pre-order straight to WhatsApp.</p>
+        <h3>Order The Night Reset Kit</h3>
+        <p>Select your quantity below and send your order straight to WhatsApp.</p>
 
         <form id="whatsappForm">
           <div class="form-group">
@@ -1495,7 +1576,7 @@
           </div>
 
           <button type="submit" class="btn-primary" style="width: 100%; text-align: center;">
-            Send Pre-Order via WhatsApp
+            Send Order via WhatsApp
           </button>
         </form>
       </div>
@@ -1560,7 +1641,7 @@
       liveTotal.textContent = `RM${calculateTotal(qty)}`;
     }
 
-    // Allow clicking promo links to jump straight to pre-order with quantity selected
+    // Allow clicking promo links to jump straight to order with quantity selected
     document.querySelectorAll('[data-select-qty]').forEach((link) => {
       link.addEventListener('click', () => {
         const chosenQty = link.getAttribute('data-select-qty');
@@ -1572,7 +1653,7 @@
     qtySelect.addEventListener('change', updateTotal);
     updateTotal();
 
-    // WhatsApp Pre-Order Submission
+    // WhatsApp Order Submission
     document.getElementById('whatsappForm').addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -1584,7 +1665,7 @@
       const total = calculateTotal(qty);
       const notes = document.getElementById('notes').value.trim();
 
-      let message = `Hi SEREIN! I would like to pre-order *The Night Reset Kit*:\n\n`;
+      let message = `Hi SEREIN! I would like to order *The Night Reset Kit*:\n\n`;
       message += `• Name: ${name}\n`;
       message += `• Quantity: ${qty} Set(s)\n`;
       message += `• Includes: Scrub + Wooden Spoon + Body Oil + Pillow Mist + 4-7-8 Ritual Card\n`;

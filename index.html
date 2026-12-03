@@ -15,6 +15,9 @@
       --blue-black-soft: #223140;
       --soft-lavender: #DDD3EB;
       --lavender-tint: #EFEAF6;
+      --deep-plum: #3B2863;
+      --gold-accent: #F3C66F;
+      --gold-bright: #FFE09E;
       --muted-text: #525D68;
       --border-soft: rgba(22, 32, 42, 0.12);
     }
@@ -66,7 +69,7 @@
     }
 
     .promo-track strong {
-      color: var(--soft-lavender);
+      color: var(--gold-accent);
     }
 
     @keyframes marquee {
@@ -135,22 +138,23 @@
     .btn-primary {
       display: inline-block;
       background-color: var(--blue-black);
-      color: var(--warm-beige);
+      color: var(--gold-accent);
       padding: 0.85rem 1.85rem;
       border-radius: 999px;
       text-decoration: none;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-      border: none;
+      border: 1px solid rgba(243, 198, 111, 0.35);
       cursor: pointer;
     }
 
     .btn-primary:hover {
-      background-color: var(--blue-black-soft);
+      background-color: var(--deep-plum);
+      color: var(--gold-bright);
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(22, 32, 42, 0.16);
+      box-shadow: 0 10px 22px rgba(22, 32, 42, 0.18);
     }
 
     .btn-secondary {
@@ -215,37 +219,41 @@
     }
 
     .hero-promo-banner {
-      background: linear-gradient(120deg, var(--lavender-tint), var(--cream-card));
-      border: 1px solid rgba(22, 32, 42, 0.14);
-      border-left: 4px solid var(--blue-black);
+      background: linear-gradient(135deg, var(--blue-black) 0%, var(--deep-plum) 100%);
+      color: var(--warm-beige);
+      border: 1px solid rgba(243, 198, 111, 0.35);
+      border-left: 5px solid var(--gold-accent);
       border-radius: 16px;
-      padding: 0.95rem 1.2rem;
+      padding: 0.95rem 1.25rem;
       margin-bottom: 1.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
+      box-shadow: 0 12px 26px rgba(22, 32, 42, 0.14);
     }
 
     .hero-promo-banner strong {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      color: var(--warm-beige);
       display: block;
     }
 
     .hero-promo-banner span {
       font-size: 0.82rem;
-      color: var(--muted-text);
+      color: var(--soft-lavender);
     }
 
     .price-pill {
-      background-color: var(--blue-black);
-      color: var(--soft-lavender);
+      background-color: var(--gold-accent);
+      color: var(--blue-black);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      padding: 0.25rem 0.95rem;
+      padding: 0.25rem 1.05rem;
       border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(243, 198, 111, 0.32);
     }
 
     .hero-actions {
@@ -267,8 +275,9 @@
     .stat-item strong {
       display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       line-height: 1.1;
+      color: var(--deep-plum);
     }
 
     .stat-item span {
@@ -296,19 +305,19 @@
       position: absolute;
       bottom: 2rem;
       left: 2rem;
-      background-color: rgba(22, 32, 42, 0.9);
+      background-color: rgba(22, 32, 42, 0.92);
       backdrop-filter: blur(8px);
       color: var(--warm-beige);
       padding: 0.75rem 1.1rem;
       border-radius: 16px;
-      border: 1px solid rgba(221, 211, 235, 0.28);
+      border: 1px solid rgba(243, 198, 111, 0.4);
       font-size: 0.8rem;
     }
 
     .floating-chip strong {
-      color: var(--soft-lavender);
+      color: var(--gold-accent);
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     /* Sections */
@@ -350,18 +359,18 @@
 
     /* Promotional Campaign Spotlight */
     .promo-spotlight {
-      background-color: var(--blue-black);
+      background: linear-gradient(180deg, var(--blue-black) 0%, #1C2036 100%);
       color: var(--warm-beige);
       border-top: 1px solid rgba(221, 211, 235, 0.15);
       border-bottom: 1px solid rgba(221, 211, 235, 0.15);
     }
 
     .promo-spotlight .eyebrow {
-      color: var(--soft-lavender);
+      color: var(--gold-accent);
     }
 
     .promo-spotlight .section-header p {
-      color: rgba(245, 239, 230, 0.78);
+      color: rgba(245, 239, 230, 0.82);
     }
 
     .promo-grid {
@@ -378,17 +387,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .promo-card.featured-promo {
-      border-color: var(--soft-lavender);
-      background: linear-gradient(160deg, rgba(221, 211, 235, 0.22), rgba(221, 211, 235, 0.05));
+      background: linear-gradient(155deg, #2A1D47 0%, #16202A 100%);
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 18px 38px rgba(243, 198, 111, 0.16);
     }
 
     .promo-card:hover {
       transform: translateY(-5px);
-      border-color: var(--soft-lavender);
+      border-color: var(--gold-accent);
     }
 
     .promo-badge {
@@ -404,6 +414,11 @@
       margin-bottom: 1.1rem;
     }
 
+    .featured-promo .promo-badge {
+      background-color: var(--gold-accent);
+      color: var(--blue-black);
+    }
+
     .promo-card h3 {
       font-size: 1.65rem;
       color: var(--warm-beige);
@@ -412,35 +427,42 @@
 
     .promo-price {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.35rem;
+      font-size: 2.55rem;
       font-weight: 700;
-      color: var(--soft-lavender);
+      color: var(--gold-accent);
       margin-bottom: 0.75rem;
       line-height: 1;
+      text-shadow: 0 4px 16px rgba(243, 198, 111, 0.24);
+    }
+
+    .featured-promo .promo-price {
+      font-size: 2.85rem;
+      color: var(--gold-bright);
     }
 
     .promo-price small {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.82rem;
       font-weight: 400;
-      color: rgba(245, 239, 230, 0.72);
+      color: rgba(245, 239, 230, 0.75);
     }
 
     .promo-card p {
       font-size: 0.9rem;
-      color: rgba(245, 239, 230, 0.82);
+      color: rgba(245, 239, 230, 0.84);
       margin-bottom: 1.5rem;
     }
 
     .promo-link {
-      color: var(--soft-lavender);
+      color: var(--gold-accent);
       text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
     .promo-link:hover {
+      color: var(--gold-bright);
       text-decoration: underline;
     }
 
@@ -657,33 +679,46 @@
     .price-box {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 1.5rem;
       flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--blue-black) 0%, var(--deep-plum) 100%);
+      color: var(--warm-beige);
+      padding: 1.25rem 1.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(243, 198, 111, 0.35);
     }
 
     .price-tag {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.35rem;
+      font-size: 2.45rem;
       font-weight: 700;
+      color: var(--gold-accent);
+      line-height: 1.05;
+    }
+
+    .price-tag .bundle-highlight {
+      color: var(--gold-bright);
     }
 
     .price-tag small {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.82rem;
       font-weight: 500;
-      color: var(--muted-text);
+      color: var(--soft-lavender);
       display: block;
+      margin-top: 0.25rem;
     }
 
-    /* Objectives + Why Unique + 4-7-8 Ritual */
-    .objectives-grid {
+    /* Philosophy + Why Unique + 4-7-8 Ritual */
+    .philosophy-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
       margin-bottom: 3rem;
     }
 
-    .objective-card {
+    .philosophy-card {
       background-color: var(--cream-card);
       border: 1px solid var(--border-soft);
       border-radius: 22px;
@@ -707,12 +742,12 @@
       justify-content: center;
     }
 
-    .objective-card h3 {
+    .philosophy-card h3 {
       font-size: 1.38rem;
       margin-bottom: 0.35rem;
     }
 
-    .objective-card p {
+    .philosophy-card p {
       font-size: 0.9rem;
       color: var(--muted-text);
     }
@@ -797,8 +832,8 @@
       color: rgba(245, 239, 230, 0.76);
     }
 
-    /* Meet The Team (4 Senior Roles) */
-    .team-section {
+    /* About Us & Team (4 Senior Roles) */
+    .about-section {
       background-color: var(--cream-card);
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
@@ -943,21 +978,23 @@
     }
 
     .total-summary {
-      background-color: var(--lavender-tint);
-      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, var(--blue-black) 0%, var(--deep-plum) 100%);
+      color: var(--warm-beige);
+      border: 1px solid rgba(243, 198, 111, 0.35);
       border-radius: 16px;
-      padding: 0.95rem 1.15rem;
+      padding: 0.95rem 1.2rem;
       margin-bottom: 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
     .total-summary strong {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
+      font-size: 1.9rem;
+      color: var(--gold-accent);
     }
 
     /* Footer */
@@ -993,7 +1030,7 @@
 
       .promo-grid,
       .products-grid,
-      .objectives-grid,
+      .philosophy-grid,
       .unique-grid,
       .ritual-cards,
       .team-grid,
@@ -1030,8 +1067,8 @@
           <li><a href="#promotions">Promo</a></li>
           <li><a href="#products">Products</a></li>
           <li><a href="#gift-box">Inside The Box</a></li>
-          <li><a href="#objectives">Objectives</a></li>
-          <li><a href="#team">Leadership</a></li>
+          <li><a href="#philosophy">Our Philosophy</a></li>
+          <li><a href="#about">About Us</a></li>
           <li><a href="#order">Pre-Order</a></li>
         </ul>
       </nav>
@@ -1250,7 +1287,7 @@
 
         <div class="price-box">
           <div class="price-tag">
-            RM35 <span style="font-size: 1.15rem; font-weight: 500; color: var(--muted-text);">• 3 Sets RM100</span>
+            RM35 <span class="bundle-highlight" style="font-size: 1.35rem; font-weight: 700;">• 3 Sets RM100</span>
             <small>Full Box + Wooden Spoon + Card</small>
           </div>
           <a href="#order" class="btn-primary">Order Now</a>
@@ -1259,17 +1296,17 @@
     </div>
   </section>
 
-  <!-- Objectives, Uniqueness & 4-7-8 Ritual -->
-  <section id="objectives">
+  <!-- Our Philosophy + Why Unique + 4-7-8 Ritual -->
+  <section id="philosophy">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Vision &amp; Purpose</span>
-        <h2>Product Objectives &amp; Why SEREIN Is Unique</h2>
+        <h2>Our Philosophy &amp; Why SEREIN Is Unique</h2>
         <p>Built around calming evening habits, comfortable textures, and mindful rest.</p>
       </div>
 
-      <div class="objectives-grid">
-        <div class="objective-card">
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
           <div class="obj-num">01</div>
           <div>
             <h3>Create a Calm Wind-Down Habit</h3>
@@ -1277,7 +1314,7 @@
           </div>
         </div>
 
-        <div class="objective-card">
+        <div class="philosophy-card">
           <div class="obj-num">02</div>
           <div>
             <h3>Keep Textures Light &amp; Comfortable</h3>
@@ -1285,7 +1322,7 @@
           </div>
         </div>
 
-        <div class="objective-card">
+        <div class="philosophy-card">
           <div class="obj-num">03</div>
           <div>
             <h3>Pair Body Care With Mindful Breathing</h3>
@@ -1293,7 +1330,7 @@
           </div>
         </div>
 
-        <div class="objective-card">
+        <div class="philosophy-card">
           <div class="obj-num">04</div>
           <div>
             <h3>Provide a Complete, Thoughtful Kit</h3>
@@ -1344,13 +1381,13 @@
     </div>
   </section>
 
-  <!-- Meet The Team (4 Senior Roles) -->
-  <section id="team" class="team-section">
+  <!-- About Us & Meet The Team -->
+  <section id="about" class="about-section">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Executive Leadership</span>
-        <h2>Meet The Team</h2>
-        <p>Led by four core leaders driving SEREIN across vision, product quality, operations, and brand growth.</p>
+        <span class="eyebrow">Our Philosophy &amp; Story</span>
+        <h2>About Us</h2>
+        <p>SEREIN was created to turn hurried evenings into peaceful, restorative rituals—led by four core team members across vision, product quality, operations, and brand growth.</p>
       </div>
 
       <div class="team-grid">
